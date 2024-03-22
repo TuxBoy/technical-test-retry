@@ -11,4 +11,6 @@ interface InstructorRepositoryInterface extends RepositoryInterface
     public function add(Instructor $instructor): void;
 
     public function get(string $id): ?Instructor;
+
+    public function update(Instructor $instructor): void;
 }

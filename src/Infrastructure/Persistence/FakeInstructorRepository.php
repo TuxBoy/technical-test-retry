@@ -10,7 +10,7 @@ use App\Domain\Persistence\InstructorRepositoryInterface;
 final class FakeInstructorRepository implements InstructorRepositoryInterface
 {
     /**
-     * @var array<Instructor>
+     * @var array<string, Instructor>
      */
     private array $instructors = [];
 
@@ -24,8 +24,20 @@ final class FakeInstructorRepository implements InstructorRepositoryInterface
         return $this->instructors[$id] ?? null;
     }
 
+    /**
+     * @return array<string, Instructor>
+     */
     public function all(): array
     {
         return $this->instructors;
+    }
+
+    public function update(Instructor $instructor): void
+    {
+        if (!isset($this->instructors[$instructor->id()])) {
+            return;
+        }
+
+        $this->instructors[$instructor->id()] = $instructor;
     }
 }
