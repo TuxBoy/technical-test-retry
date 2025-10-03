@@ -23,7 +23,10 @@ This is a technical test for backend developer position at Edflex. The test is d
   ❌ Category PHP not found
   ❌ Course not added to instructor
   ❌ Category Backend not found by name
-  
+
+  ❌ GET /courses
+  ❌ GET /users
+
   ❌ Some tests failed
   ```
   
@@ -38,19 +41,41 @@ This is a technical test for backend developer position at Edflex. The test is d
   - You can modify the existing files without the "DO NOT MODIFY THIS FILE" comment
   - You can add new files
   - You can move files to other directories
-  - You can add code in src/index.php but not modifying the existing code
+  - You can add code in src/bootstrap.php but not modifying the existing code
+  - **Write the `App\UI\Http\GetUsersController` file**
+  - **Create and write the `App\UI\Http\GetCoursesController` file**
+  * __Serve the app__
+      - Run `make server`
+        - Built-in server on `http://localhost:8011`
+  * __GET /courses__ — expected: list in-memory courses as JSON (to be implemented)
+      - URL: `http://localhost:8011/courses`
+      - Example:
+        ```bash
+        curl -i http://localhost:8011/courses
+        ```
+  * __GET /users__ — expected: proxy an external fixtures API via Symfony HttpClient (to be implemented)
+      - URL: `http://localhost:8011/users`
+      - Example:
+        ```bash
+        curl -i http://localhost:8011/users
+        ```
+
 - Run `make run` to run the application
+  - Will run a server on port 8010 for the time of the run
   - If you see the following output, you have successfully completed the test
-  ```shell
-  Validating test...
-  ✅ Course found
-  ✅ Category Backend found and course well added
-  ✅ Category PHP found and course well added
-  ✅ Course added to instructor
-  ✅ Category Backend found by name
-  
-  🎉 All tests passed!
-  ```
+    ```shell
+    Validating test...
+    ✅ Course found
+    ✅ Category Backend found and course well added
+    ✅ Category PHP found and course well added
+    ✅ Course added to instructor
+    ✅ Category Backend found by name
+
+    ✅ GET /courses
+    ✅ GET /users
+
+    🎉 All tests passed!
+    ```
 - Create a branch with your name as `john-doe`
 - Commit your code
   - Your commit message should be clear and concise
@@ -60,3 +85,7 @@ This is a technical test for backend developer position at Edflex. The test is d
 - Notify us
 - Wait for our feedback
 - Good luck!
+
+Notes:
+* Symfony components used: HttpFoundation, Routing, HttpClient.
+* The server seeds data similarly to `src/index.php` so once implemented, `/courses` should return one course.

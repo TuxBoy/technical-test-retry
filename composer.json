@@ -6,5 +6,9 @@
             "App\\": "src/"
         }
     },
-    "require": {}
+    "require": {
+        "symfony/http-foundation": "^7.0",
+        "symfony/routing": "^7.0",
+        "symfony/http-client": "^7.0"
+    }
 }

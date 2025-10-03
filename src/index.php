@@ -1,46 +1,14 @@
 <?php
 
-// YOU CAN ADD THINGS TO THIS FILE BUT NOT MODIFYING EXISTING CODE
+// DO NOT MODIFY THIS FILE
 
 require_once 'vendor/autoload.php';
+require_once 'src/bootstrap.php';
 
-use App\Domain\Model\Instructor;
 use App\Domain\Persistence\CategoryRepositoryInterface;
 use App\Domain\Persistence\CourseRepositoryInterface;
 use App\Domain\Persistence\InstructorRepositoryInterface;
-use App\Infrastructure\Persistence\FakeCategoryRepository;
-use App\Infrastructure\Persistence\FakeCourseRepository;
-use App\Infrastructure\Persistence\FakeInstructorRepository;
-use App\UI\Http\CreateCourseController;
-use App\UI\Http\GetCourseController;
-
-$instructor = Instructor::create(
-    '764fab8c-f843-4fd5-978a-e0abeb5ad38d',
-    'John Doe',
-    'john.doe@edflex.com'
-);
-
-$courseRepository = new FakeCourseRepository();
-$categoryRepository = new FakeCategoryRepository();
-$instructorRepository = new FakeInstructorRepository();
-$instructorRepository->add($instructor);
-
-$createCourseController = new CreateCourseController($courseRepository, $instructorRepository, $categoryRepository);
-$createCourseController->__invoke([
-    'id' => '0ab0bb5d-cda6-40b9-b7ea-7cb04a6fd648',
-    'title' => 'Edflex technical test',
-    'description' => 'This is a technical test for Edflex',
-    'startDate' => '2024-03-11',
-    'endDate' => '2054-03-11',
-    'type' => 'online',
-    'instructor' => '764fab8c-f843-4fd5-978a-e0abeb5ad38d',
-    'categories' => ['11b6662d-0114-4a43-9ea8-b63e43af9d73', 'b69301b3-3010-4316-83c6-26eac38bcee2']
-]);
-
-$getCourseController = new GetCourseController($courseRepository);
-$getCourseController->__invoke('0ab0bb5d-cda6-40b9-b7ea-7cb04a6fd648');
-
-// DO NOT MODIFY THIS PART
+use Symfony\Component\HttpClient\HttpClient;
 
 validateTest($courseRepository, $categoryRepository, $instructorRepository);
 
@@ -106,6 +74,47 @@ function validateTest(
         echo '❌ Category Backend not found by name' . PHP_EOL;
     } else {
         echo '✅ Category Backend found by name' . PHP_EOL;
+    }
+
+    echo PHP_EOL;
+
+    $port = 8010;
+
+    @exec("php -S localhost:{$port} -t src src/router.php > /dev/null 2>&1 &");
+    usleep(800000); // 800ms
+
+    $client = HttpClient::create(['timeout' => 5]);
+
+    try {
+        $response = $client->request('GET', "http://localhost:{$port}/courses");
+
+        if (200 === $response->getStatusCode()) {
+            echo '✅ GET /courses' . PHP_EOL;
+        } else {
+            $testIsValid = false;
+
+            echo '❌ GET /courses' . PHP_EOL;
+        }
+    } catch (Throwable) {
+        $testIsValid = false;
+
+        echo '❌ GET /courses' . PHP_EOL;
+    }
+
+    try {
+        $response = $client->request('GET', "http://localhost:{$port}/users");
+
+        if (200 === $response->getStatusCode()) {
+            echo '✅ GET /users' . PHP_EOL;
+        } else {
+            $testIsValid = false;
+
+            echo '❌ GET /users' . PHP_EOL;
+        }
+    } catch (Throwable) {
+        $testIsValid = false;
+
+        echo '❌ GET /users' . PHP_EOL;
     }
 
     echo PHP_EOL;
