@@ -2,7 +2,7 @@
 
 namespace App\Domain\Enum;
 
-enum CourseType
+enum CourseType: string
 {
     case Online = 'online';
     case IN_PERSON = 'in_person';
