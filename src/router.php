@@ -5,6 +5,7 @@
 require_once 'vendor/autoload.php';
 require_once 'src/bootstrap.php';
 
+use App\UI\Http\GetCoursesController;
 use App\UI\Http\GetUsersController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,6 +15,9 @@ $path = $request->getPathInfo();
 $method = $request->getMethod();
 
 if ($method === 'GET' && $path === '/courses') {
+
+    $controller = new GetCoursesController(new \App\Infrastructure\Persistence\FakeCourseRepository());
+    $response = $controller();
 } elseif ($method === 'GET' && $path === '/users') {
     $controller = new GetUsersController();
     $response = $controller->__invoke();

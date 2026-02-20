@@ -7,7 +7,10 @@ use App\Domain\Persistence\CourseRepositoryInterface;
 
 class FakeCourseRepository implements CourseRepositoryInterface
 {
-    private $courses = [];
+    /**
+     * @var array<Course>
+     */
+    private array $courses = [];
 
     public function add(Course $course): void
     {
