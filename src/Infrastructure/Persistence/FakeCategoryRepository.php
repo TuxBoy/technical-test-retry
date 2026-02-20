@@ -34,8 +34,12 @@ final class FakeCategoryRepository implements CategoryRepositoryInterface
 
     public function getByName(string $name): ?Category
     {
-        // TODO: Implement getByName() method.
-        // Remove the line below after implementing the method
+        foreach ($this->categories as $category) {
+            if (strcasecmp($category->name(), $name) === 0) {
+                return $category;
+            }
+        }
+
         return null;
     }
 }
