@@ -16,11 +16,11 @@ $method = $request->getMethod();
 
 if ($method === 'GET' && $path === '/courses') {
 
-    $controller = new GetCoursesController(new \App\Infrastructure\Persistence\FakeCourseRepository());
+    $controller = new GetCoursesController($courseRepository);
     $response = $controller();
 } elseif ($method === 'GET' && $path === '/users') {
     $controller = new GetUsersController();
-    $response = $controller->__invoke();
+    $response = $controller->__invoke($userRepository);
 } else {
     $response = new Response(
         json_encode(['error' => 'Not Found', 'path' => $path], JSON_THROW_ON_ERROR),

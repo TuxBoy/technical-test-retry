@@ -2,6 +2,7 @@
 
 namespace App\UI\Http;
 
+use App\Domain\Persistence\UserRepositoryInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
@@ -11,8 +12,10 @@ use Symfony\Component\HttpFoundation\JsonResponse;
  */
 final class GetUsersController
 {
-    public function __invoke(): JsonResponse
+    public function __invoke(UserRepositoryInterface $userRepository): JsonResponse
     {
-        return new JsonResponse(['error' => 'To be implemented'], 501);
+        $users = $userRepository->all();
+
+        return new JsonResponse($users);
     }
 }
